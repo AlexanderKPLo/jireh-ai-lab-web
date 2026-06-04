@@ -6,15 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jireh AI Lab | Next-Gen AI Product Studio</title>
 
+    <meta name="description"
+        content="We design, build, and deploy highly specialized, proprietary AI products for global scale. Powered by domain-specific LLM architecture.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jirehailab.com/">
+    <meta property="og:title" content="Jireh AI Lab | Next-Gen AI Product Studio">
+    <meta property="og:description"
+        content="Engineering autonomous intelligence for global scale. Discover our specialized product matrix including Alice: AI English Tutor.">
+    <meta property="og:image" content="https://jirehailab.com/assets/images/LOGO.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jireh AI Lab | Next-Gen AI Product Studio">
+    <meta name="twitter:description"
+        content="Engineering autonomous intelligence for global scale. Discover our specialized product matrix including Alice: AI English Tutor.">
+    <meta name="twitter:image" content="https://jirehailab.com/assets/images/LOGO.png">
+
     <!-- Premium Tech Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&family=Inter:wght=300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ======= 方案 B：引入 Cloudflare Turnstile 腳本 ======= -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <style>
         :root {
@@ -88,6 +107,7 @@
             transform: translateY(12px);
         }
     </style>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body class="text-gray-300 antialiased min-h-screen flex flex-col justify-between relative">
@@ -153,7 +173,7 @@
             </div>
         </section>
 
-        <!-- 2. PRODUCTS VIEW (擴增為 4 個產品) -->
+        <!-- 2. PRODUCTS VIEW -->
         <section id="view-products" class="page-view hidden py-12">
             <div class="mb-12">
                 <p class="text-[10px] font-bold tracking-widest text-[#4DEEEA] uppercase mb-2">Ecosystem</p>
@@ -186,7 +206,7 @@
                     </div>
                 </div>
 
-                <!-- Product 2: Midas FinTech App (股神App) -->
+                <!-- Product 2: Midas FinTech App -->
                 <div class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between group">
                     <div>
                         <div class="flex justify-between items-start mb-6">
@@ -245,11 +265,10 @@
             </div>
         </section>
 
-        <!-- 3. FOUNDERS CLUB VIEW (完美復原粗體與中文覆蓋) -->
+        <!-- 3. FOUNDERS CLUB VIEW -->
         <section id="view-founders" class="page-view hidden py-6">
             <div class="max-w-[650px] mx-auto w-full">
 
-                <!-- 語言切換按鈕與標題區 -->
                 <div class="flex justify-between items-end mb-8">
                     <div>
                         <h1 class="text-[#FFF] text-[2.5rem] fc-heavy mb-2.5 leading-tight" id="fc-main-title">Alice AI
@@ -265,7 +284,6 @@
                     </div>
                 </div>
 
-                <!-- 故事方塊 -->
                 <div class="fc-card-bg p-8 rounded-xl leading-[1.8] text-[1.05rem] border-l-4 border-[#4DEEEA] mb-10 text-[#E2E8F0]"
                     id="fc-story">
                     <strong class="text-white font-bold">"The test is the trigger. Daily life is the
@@ -278,7 +296,6 @@
                     you for co-building Alice.
                 </div>
 
-                <!-- 雙卡定價矩陣 -->
                 <div class="grid md:grid-cols-2 gap-5 mb-10">
                     <!-- Option 1 -->
                     <div class="fc-card-bg p-8 rounded-xl text-center flex flex-col justify-between">
@@ -326,7 +343,6 @@
                     </div>
                 </div>
 
-                <!-- 信任徽章 -->
                 <div class="text-center text-[#8892B0] text-[0.9rem] mt-5 leading-relaxed" id="fc-trust">
                     🛡️ Secure checkout powered by Stripe · Application officially live on the iOS App Store.<br>
                     <a href="https://apps.apple.com/app/alice-ai-english-tutor/id6762627273" target="_blank"
@@ -401,6 +417,10 @@
                                 class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-3 text-xs text-white focus:outline-none focus:border-[#4DEEEA] focus:ring-1 focus:ring-[#4DEEEA] transition-all placeholder-gray-700"
                                 placeholder="Please tell us briefly about your fund thesis or your core technical stack..."></textarea>
                         </div>
+
+                        <!-- ======= 方案 B：Turnstile 驗證小部件（暗黑科技風格） ======= -->
+                        <div class="cf-turnstile flex justify-center py-2" data-sitekey="0x4AAAAAADe0P5mHly72gcOT"
+                            data-theme="dark"></div>
 
                         <button type="submit" id="submit-btn"
                             class="heading-font w-full bg-white hover:bg-gray-200 text-black font-bold text-[11px] py-4 rounded-lg transition-all duration-300 tracking-widest uppercase shadow-lg">
@@ -500,18 +520,25 @@
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
+            // ======= 方案 B：自動抓取 Turnstile Token =======
+            const turnstileResponse = form.querySelector('[name="cf-turnstile-response"]').value;
+            if (!turnstileResponse) {
+                alert("Please complete the security check.");
+                return;
+            }
+
             submitBtn.innerText = "Encrypting & Sending...";
             submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
 
-            // 包裝成 Worker 期待的純 JSON 格式
+            // 包裝成 Worker 期待的純 JSON 格式，包含 Token 傳去後端驗證
             const payload = {
                 name: document.getElementById('form-name').value,
                 intent: document.getElementById('form-intent').value,
                 email: document.getElementById('form-email').value,
-                message: document.getElementById('form-message').value
+                message: document.getElementById('form-message').value,
+                turnstileToken: turnstileResponse // 塞入 Token
             };
 
-            // 替換成你剛剛部署完產生的 Cloudflare Worker 網址
             const WORKER_URL = 'https://cloudflareresend.alex-lokinpong.workers.dev';
 
             fetch(WORKER_URL, {
@@ -526,15 +553,19 @@
                         submitBtn.innerText = "✅ Proposal Received";
                         submitBtn.classList.replace('bg-white', 'bg-[#4DEEEA]');
                         form.reset();
+                        // 成功後重設 Turnstile 小部件
+                        if (typeof turnstile !== 'undefined') turnstile.reset();
                     } else {
                         const errData = await response.json();
                         console.error(errData);
                         submitBtn.innerText = "❌ Error. Try Again.";
+                        if (typeof turnstile !== 'undefined') turnstile.reset();
                     }
                 })
                 .catch(error => {
                     console.error(error);
                     submitBtn.innerText = "❌ Network Error";
+                    if (typeof turnstile !== 'undefined') turnstile.reset();
                 })
                 .finally(() => {
                     setTimeout(() => {
