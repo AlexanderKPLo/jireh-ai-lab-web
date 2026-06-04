@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jireh AI Lab | Next-Gen AI Product Studio</title>
+
+    <!-- Premium Tech Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg: #030712;
+            --fc-card: #161D2A;
+            /* 原版 Founders Club 卡片底色 */
+            --mint: #3b82f6;
+            --blue: #4DEEEA;
+        }
+
+        body {
+            font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Deep space ambient glow effects */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(77, 238, 234, 0.08) 0%, rgba(0, 0, 0, 0) 60%);
+        }
+
+        .tech-card {
+            background: rgba(22, 29, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tech-card:hover {
+            border-color: rgba(77, 238, 234, 0.3);
+            box-shadow: 0 0 30px -5px rgba(77, 238, 234, 0.15);
+        }
+
+        /* 復原 Founders Club 專屬粗體與樣式 */
+        .fc-heavy {
+            font-weight: 800;
+        }
+
+        .fc-card-bg {
+            background-color: var(--fc-card);
+            border: 1px solid #232D3F;
+        }
+
+        .fc-featured {
+            border: 2px solid var(--mint) !important;
+            box-shadow: 0 0 25px -5px rgba(77, 238, 234, 0.1);
+        }
+
+        .fc-btn {
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .fc-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Smooth SPA View Transitions */
+        .page-view {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .page-view.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+    </style>
+</head>
+
+<body class="text-gray-300 antialiased min-h-screen flex flex-col justify-between relative">
+
+    <!-- Ambient Glow Background -->
+    <div class="absolute inset-0 ambient-glow pointer-events-none z-0"></div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="border-b border-gray-900 bg-gray-950/40 backdrop-blur-xl sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" onclick="navigate('home', event)"
+                class="heading-font text-lg font-bold tracking-tight text-white flex items-center gap-2.5 group">
+                <span class="w-2.5 h-2.5 bg-[#4DEEEA] rounded-full shadow-[0_0_12px_rgba(77,238,234,0.8)]"></span>
+                Jireh AI Lab
+            </a>
+            <div class="flex items-center gap-6 md:gap-8 text-[11px] font-semibold tracking-widest text-gray-400">
+                <a href="#products" id="nav-products" onclick="navigate('products', event)"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-white transition-colors">PRODUCTS</a>
+                <a href="#founders" id="nav-founders" onclick="navigate('founders', event)"
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-white transition-colors text-[#4DEEEA]/90">FOUNDERS
+                    CLUB</a>
+                <a href="#connect" id="nav-connect" onclick="navigate('connect', event)"
+                    class="border border-[#4DEEEA]/30 bg-[#4DEEEA]/5 hover:bg-[#4DEEEA] text-[#4DEEEA] hover:text-black px-4 md:px-5 py-2 rounded-full transition-all duration-300 tracking-wider">
+                    PARTNERSHIP
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN WRAPPER ==================== -->
+    <main class="max-w-5xl mx-auto px-6 relative z-10 flex-grow w-full flex flex-col justify-center py-12">
+
+        <!-- 1. HOME VIEW -->
+        <section id="view-home" class="page-view py-12 md:py-16">
+            <div
+                class="inline-flex items-center gap-2 border border-gray-800 bg-gray-900/30 px-3.5 py-1.5 rounded-full text-[10px] font-semibold tracking-widest text-[#4DEEEA] uppercase mb-8 backdrop-blur-sm">
+                <span class="flex h-1.5 w-1.5 relative">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4DEEEA] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#4DEEEA]"></span>
+                </span>
+                Next-Gen AI Product Studio
+            </div>
+            <h1
+                class="heading-font text-4xl md:text-6xl font-bold text-white tracking-tight leading-[1.1] max-w-4xl mb-8">
+                Engineering <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-[#4DEEEA] via-blue-400 to-white">Autonomous
+                    Intelligence</span> for Global Scale.
+            </h1>
+            <p class="text-gray-400 text-base md:text-lg max-w-2xl font-light leading-relaxed mb-10">
+                We design, build, and deploy highly specialized, proprietary AI products. From overcoming linguistic
+                friction to autonomous financial strategy, we target high-margin operational ecosystems.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#products" onclick="navigate('products', event)"
+                    class="heading-font bg-white hover:bg-gray-200 text-black px-6 py-3.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all shadow-lg">
+                    Explore Matrix
+                </a>
+                <a href="#connect" onclick="navigate('connect', event)"
+                    class="heading-font border border-gray-800 hover:border-gray-600 bg-gray-950/40 text-gray-300 px-6 py-3.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-all">
+                    Strategic Investment & Careers →
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. PRODUCTS VIEW (擴增為 4 個產品) -->
+        <section id="view-products" class="page-view hidden py-12">
+            <div class="mb-12">
+                <p class="text-[10px] font-bold tracking-widest text-[#4DEEEA] uppercase mb-2">Ecosystem</p>
+                <h2 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-tight">Proprietary Product
+                    Matrix</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Product 1: Alice AI Tutor -->
+                <div class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span
+                                class="text-[9px] bg-[#4DEEEA]/10 border border-[#4DEEEA]/20 text-[#4DEEEA] px-2.5 py-1 rounded font-semibold tracking-wider uppercase">EdTech
+                                • App Store Live</span>
+                            <span class="text-xs text-gray-500 font-mono">v1.2.0</span>
+                        </div>
+                        <h3 class="heading-font text-xl font-bold text-white mb-3">Alice: AI English Tutor</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-8">
+                            An advanced AI conversational platform engineered specifically for relocating professionals.
+                            Replaces obsolete grammar drills with hyper-realistic localized situational training (e.g.,
+                            medical, contractors).
+                        </p>
+                    </div>
+                    <div class="flex gap-6 items-center">
+                        <a href="https://ilr-ai-tutor.web.app" target="_blank"
+                            class="text-xs text-[#4DEEEA] font-semibold tracking-wide inline-flex items-center gap-1.5 hover:underline">
+                            Presale Web App <span class="font-mono">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2: Midas FinTech App (股神App) -->
+                <div class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span
+                                class="text-[9px] bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 px-2.5 py-1 rounded font-semibold tracking-wider uppercase">FinTech
+                                • Alpha</span>
+                            <span class="text-xs text-gray-500 font-mono">Alpha</span>
+                        </div>
+                        <h3 class="heading-font text-xl font-bold text-white mb-3">Midas: AI Investment Terminal</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-8">
+                            An autonomous wealth-strategy application. It generates dynamic investment reports, educates
+                            users on quantitative strategies, and integrates a real-time execution widget for global
+                            equities and crypto trading.
+                        </p>
+                    </div>
+                    <span class="text-xs text-gray-500 font-medium tracking-wide">Internal Testing / API
+                        Integration</span>
+                </div>
+
+                <!-- Product 3: Alpha Interview App -->
+                <div class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span
+                                class="text-[9px] bg-blue-500/10 border border-blue-500/20 text-blue-400 px-2.5 py-1 rounded font-semibold tracking-wider uppercase">Career
+                                • Mobile</span>
+                            <span class="text-xs text-gray-500 font-mono">Alpha</span>
+                        </div>
+                        <h3 class="heading-font text-xl font-bold text-white mb-3">Alpha: AI Interview Coach</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-8">
+                            A high-stakes interview simulation mobile app. It leverages real-time voice analysis to
+                            conduct behavioral and technical mock interviews, providing instant feedback on tone,
+                            structure, and corporate readiness.
+                        </p>
+                    </div>
+                    <span class="text-xs text-gray-500 font-medium tracking-wide">Core Development Phase</span>
+                </div>
+
+                <!-- Product 4: Enterprise SaaS -->
+                <div class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between opacity-90">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span
+                                class="text-[9px] bg-purple-500/10 border border-purple-500/20 text-purple-400 px-2.5 py-1 rounded font-semibold tracking-wider uppercase">B2B
+                                SaaS • Pipeline</span>
+                            <span class="text-xs text-gray-500 font-mono">Beta</span>
+                        </div>
+                        <h3 class="heading-font text-xl font-bold text-white mb-3">Enterprise AI Training SaaS</h3>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-8">
+                            A secure, private language asset infrastructure tailored for cross-border enterprises.
+                            Powered by domain-specific LLM fine-tuning for global industrial compliance.
+                        </p>
+                    </div>
+                    <span class="text-xs text-gray-500 font-medium tracking-wide">Infrastructure Planning</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FOUNDERS CLUB VIEW (完美復原粗體與中文覆蓋) -->
+        <section id="view-founders" class="page-view hidden py-6">
+            <div class="max-w-[650px] mx-auto w-full">
+
+                <!-- 語言切換按鈕與標題區 -->
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h1 class="text-[#FFF] text-[2.5rem] fc-heavy mb-2.5 leading-tight" id="fc-main-title">Alice AI
+                            Tutor</h1>
+                        <div class="text-[#4DEEEA] text-[1.1rem] font-medium" id="fc-tagline">Founders Club · Exclusive
+                            Presale</div>
+                    </div>
+                    <div class="bg-[#161D2A] border border-gray-800 p-1 rounded-lg text-xs font-mono flex gap-1 mb-2">
+                        <button id="lang-en-btn" onclick="switchFoundersLang('en')"
+                            class="px-3 py-1.5 rounded bg-[#4DEEEA] text-[#0B0F17] font-bold transition-all">EN</button>
+                        <button id="lang-zh-btn" onclick="switchFoundersLang('zh')"
+                            class="px-3 py-1.5 rounded text-gray-400 hover:text-white transition-all">中文</button>
+                    </div>
+                </div>
+
+                <!-- 故事方塊 -->
+                <div class="fc-card-bg p-8 rounded-xl leading-[1.8] text-[1.05rem] border-l-4 border-[#4DEEEA] mb-10 text-[#E2E8F0]"
+                    id="fc-story">
+                    <strong class="text-white font-bold">"The test is the trigger. Daily life is the
+                        war."</strong><br><br>Many global professionals and expats relocating to new countries possess
+                    immense talent, yet face immediate linguistic friction in high-stakes, real-world scenarios (medical
+                    appointments, contractor negotiations, corporate debates). Alice AI is fully approved and live on
+                    the App Store, engineered to build authentic speech confidence.<br><br>To maintain product purity,
+                    we bypass traditional venture capital in favor of being directly community-driven. These early
+                    pre-sale funds go entirely toward sustaining advanced, human-grade neural voice server costs. Thank
+                    you for co-building Alice.
+                </div>
+
+                <!-- 雙卡定價矩陣 -->
+                <div class="grid md:grid-cols-2 gap-5 mb-10">
+                    <!-- Option 1 -->
+                    <div class="fc-card-bg p-8 rounded-xl text-center flex flex-col justify-between">
+                        <div>
+                            <div class="text-[1.2rem] font-[600] mb-2.5 text-white" id="fc-t1-title">3-Year Pioneer
+                                Ticket</div>
+                            <div class="text-[2.5rem] fc-heavy text-white my-[15px]" id="fc-t1-price">£149</div>
+                            <ul class="text-left text-[0.95rem] my-5 pl-5 leading-[1.6] text-[#E2E8F0] list-disc"
+                                id="fc-t1-features">
+                                <li>3 Years of unlimited AI voice conversations</li>
+                                <li>Zero ads, no hidden subscription costs</li>
+                                <li>Backed by Azure human-grade neural speech</li>
+                                <li>Priority access to core Android closed beta</li>
+                            </ul>
+                        </div>
+                        <a href="YOUR_STRIPE_LINK_1" target="_blank"
+                            class="fc-btn bg-white text-[#0B0F17] py-3 rounded-md block mt-4" id="fc-t1-btn">
+                            Lock 3-Year Pass
+                        </a>
+                    </div>
+
+                    <!-- Option 2 (Featured Lifetime) -->
+                    <div
+                        class="fc-card-bg fc-featured p-8 rounded-xl text-center flex flex-col justify-between relative">
+                        <div class="absolute -top-3 right-1/2 translate-x-1/2 bg-[#4DEEEA] text-[#0B0F17] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+                            id="fc-t2-badge">Best Value</div>
+                        <div>
+                            <div class="text-[1.2rem] font-[600] mb-2.5 text-[#4DEEEA]" id="fc-t2-title">Founders
+                                Lifetime Pass</div>
+                            <div class="text-[2.5rem] fc-heavy text-white my-[15px]" id="fc-t2-price">£199 <span
+                                    class="text-[1rem] text-[#8892B0] font-normal" id="fc-t2-sub">/ Lifetime</span>
+                            </div>
+                            <ul class="text-left text-[0.95rem] my-5 pl-5 leading-[1.6] text-[#E2E8F0] list-disc"
+                                id="fc-t2-features">
+                                <li><strong>Lifetime unlimited</strong> AI voice conversations</li>
+                                <li>Permanently exempt from any future annual fees</li>
+                                <li>Backed by Azure human-grade neural speech</li>
+                                <li>Permanent seat & voting rights in Founders Club</li>
+                            </ul>
+                        </div>
+                        <a href="YOUR_STRIPE_LINK_2" target="_blank"
+                            class="fc-btn bg-[#4DEEEA] text-[#0B0F17] py-3 rounded-md block mt-4" id="fc-t2-btn">
+                            Get Lifetime Membership
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 信任徽章 -->
+                <div class="text-center text-[#8892B0] text-[0.9rem] mt-5 leading-relaxed" id="fc-trust">
+                    🛡️ Secure checkout powered by Stripe · Application officially live on the iOS App Store.<br>
+                    <a href="https://apps.apple.com/app/alice-ai-english-tutor/id6762627273" target="_blank"
+                        class="text-[#4DEEEA] font-medium mt-1 inline-block text-decoration-none hover:opacity-80">👉
+                        Download iOS Free Trial Version Here</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. CONNECT VIEW -->
+        <section id="view-connect" class="page-view hidden py-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-[10px] font-bold tracking-widest text-[#4DEEEA] uppercase mb-2">Strategic
+                            Partnerships</p>
+                        <h2 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-tight mb-4">Invest in
+                            Us</h2>
+                        <p class="text-gray-400 text-xs md:text-sm font-light leading-relaxed">
+                            Jireh AI Lab targets precise, high-margin niche ecosystems. We are currently discussing
+                            strategic seed capital with angel investors who understand specialized LLM positioning.
+                        </p>
+                    </div>
+                    <div class="border-t border-gray-900 pt-6">
+                        <p class="text-[10px] font-bold tracking-widest text-blue-400 uppercase mb-2">Careers</p>
+                        <h2 class="heading-font text-xl font-bold text-white tracking-tight mb-3">Join the Lab</h2>
+                        <p class="text-gray-400 text-xs md:text-sm font-light leading-relaxed">
+                            We look for sovereign builders—engineers who can deploy full-stack systems and specialized
+                            AI agents with absolute precision.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <form id="connect-form" class="space-y-5 tech-card p-6 md:p-8 rounded-2xl">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label
+                                    class="block text-[9px] font-semibold text-gray-400 uppercase tracking-widest mb-2">Your
+                                    Name / Organization</label>
+                                <input type="text" id="form-name" required
+                                    class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-3 text-xs text-white focus:outline-none focus:border-[#4DEEEA] focus:ring-1 focus:ring-[#4DEEEA] transition-all placeholder-gray-700"
+                                    placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[9px] font-semibold text-gray-400 uppercase tracking-widest mb-2">Primary
+                                    Intent</label>
+                                <select id="form-intent"
+                                    class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-3 text-xs text-gray-300 focus:outline-none focus:border-[#4DEEEA] focus:ring-1 focus:ring-[#4DEEEA] transition-all">
+                                    <option value="Strategic Capital">🌟 Strategic Capital / Venture Investment</option>
+                                    <option value="Core Engineering">🚀 Core Engineering / Career Application</option>
+                                    <option value="Commercial JV">Commercial Joint Venture</option>
+                                    <option value="General Inquiry">General Lab Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[9px] font-semibold text-gray-400 uppercase tracking-widest mb-2">Corporate
+                                Email Address</label>
+                            <input type="email" id="form-email" required
+                                class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-3 text-xs text-white focus:outline-none focus:border-[#4DEEEA] focus:ring-1 focus:ring-[#4DEEEA] transition-all placeholder-gray-700"
+                                placeholder="name@domain.com">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[9px] font-semibold text-gray-400 uppercase tracking-widest mb-2">Proposal
+                                / Background Info</label>
+                            <textarea id="form-message" rows="5" required
+                                class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-3 text-xs text-white focus:outline-none focus:border-[#4DEEEA] focus:ring-1 focus:ring-[#4DEEEA] transition-all placeholder-gray-700"
+                                placeholder="Please tell us briefly about your fund thesis or your core technical stack..."></textarea>
+                        </div>
+
+                        <button type="submit" id="submit-btn"
+                            class="heading-font w-full bg-white hover:bg-gray-200 text-black font-bold text-[11px] py-4 rounded-lg transition-all duration-300 tracking-widest uppercase shadow-lg">
+                            Submit Secure Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-gray-950 bg-gray-950/60 py-8">
+        <div
+            class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-gray-600 font-mono tracking-wider">
+            <p>© 2026 Jireh AI Lab. Founded by Creative Technologists.</p>
+            <span class="text-gray-700">Ash, Surrey · United Kingdom</span>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // 1. SPA Routing Logic
+        function navigate(viewId, event) {
+            if (event) event.preventDefault();
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(view => {
+                view.classList.add('hidden');
+                view.style.opacity = '0';
+            });
+            const targetView = document.getElementById(`view-${viewId}`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                setTimeout(() => targetView.style.opacity = '1', 50);
+            }
+            window.location.hash = viewId;
+            updateNavState(viewId);
+        }
+
+        function updateNavState(viewId) {
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                if (link.getAttribute('href') === `#${viewId}`) {
+                    link.classList.add('text-white', 'border-[#4DEEEA]');
+                    link.classList.remove('text-gray-400', 'border-transparent');
+                } else {
+                    link.classList.remove('text-white', 'border-[#4DEEEA]');
+                    link.classList.add('text-gray-400', 'border-transparent');
+                }
+            });
+        }
+
+        window.addEventListener('hashchange', () => navigate(window.location.hash.replace('#', '') || 'home'));
+        window.addEventListener('DOMContentLoaded', () => navigate(window.location.hash.replace('#', '') || 'home'));
+
+        // 2. Founders Club Comprehensive Translation Data
+        const fcData = {
+            en: {
+                mainTitle: "Alice AI Tutor",
+                tagline: "Founders Club · Exclusive Presale",
+                story: `<strong class="text-white font-bold">"The test is the trigger. Daily life is the war."</strong><br><br>Many global professionals and expats relocating to new countries possess immense talent, yet face immediate linguistic friction in high-stakes, real-world scenarios (medical appointments, contractor negotiations, corporate debates). Alice AI is fully approved and live on the App Store, engineered to build authentic speech confidence.<br><br>To maintain product purity, we bypass traditional venture capital in favor of being directly community-driven. These early pre-sale funds go entirely toward sustaining advanced, human-grade neural voice server costs. Thank you for co-building Alice.`,
+                t1Title: "3-Year Pioneer Ticket",
+                t1Price: "£149",
+                t1Features: `<li>3 Years of unlimited AI voice conversations</li><li>Zero ads, no hidden subscription costs</li><li>Backed by Azure human-grade neural speech</li><li>Priority access to core Android closed beta</li>`,
+                t1Btn: "Lock 3-Year Pass",
+                t2Badge: "Best Value",
+                t2Title: "Founders Lifetime Pass",
+                t2Price: "£199",
+                t2Sub: "/ Lifetime",
+                t2Features: `<li><strong>Lifetime unlimited</strong> AI voice conversations</li><li>Permanently exempt from any future annual fees</li><li>Backed by Azure human-grade neural speech</li><li>Permanent seat & voting rights in Founders Club</li>`,
+                t2Btn: "Get Lifetime Membership",
+                trust: `🛡️ Secure checkout powered by Stripe · Application officially live on the iOS App Store.<br><a href="https://apps.apple.com/app/alice-ai-english-tutor" target="_blank" class="text-[#4DEEEA] font-medium mt-1 inline-block text-decoration-none hover:opacity-80">👉 Download iOS Free Trial Version Here</a>`
+            },
+            zh: {
+                mainTitle: "Alice AI Tutor",
+                tagline: "Founders Club · 創始會員專屬預售",
+                story: `<strong class="text-white font-bold">「The test is the trigger. Daily life is the war.」</strong><br><br>好多 BNO 同路人來到英國，明明有學歷有能力，卻在最真實的日常場景（睇醫生、同 Builder 講數、職場辯論）一緊張就開唔到口。Alice AI 已經正式通過 Apple 審查並在 App Store 上架，旨在為你建立真實的英語自信。<br><br>為了保持產品的純粹性，我不尋求大財團的風險投資，而是選擇直接由社群驅動（Community-funded）。這筆早期預售資金將全數用於支持高級語音伺服器成本。謝謝你成為 Alice 的共同建造者。`,
+                t1Title: "3-Year Pioneer Ticket",
+                t1Price: "£149",
+                t1Features: `<li>3年無限量 AI 語音對話</li><li>無廣告、無任何隱藏收費</li><li>對接 Azure 人類級神經網絡語音</li><li>Android 核心內測優先權</li>`,
+                t1Btn: "立即鎖定 3年 Pass",
+                t2Badge: "極致性價比",
+                t2Title: "Founders Lifetime Pass",
+                t2Price: "£199",
+                t2Sub: "/ 終身制",
+                t2Features: `<li><strong>終身無限量</strong> AI 語音對話</li><li>永久免除未來任何訂閱年費</li><li>對接 Azure 人類級神經網絡語音</li><li>創始人俱樂部永久席位與投票權</li>`,
+                t2Btn: "即買兩年送一世",
+                trust: `🛡️ 安全由 Stripe 擔保 · App 已在 iOS App Store 上架。<br><a href="https://apps.apple.com/app/alice-ai-english-tutor" target="_blank" class="text-[#4DEEEA] font-medium mt-1 inline-block text-decoration-none hover:opacity-80">👉 按此先下載 iOS 免費版試用</a>`
+            }
+        };
+
+        // --- Cloudflare Worker AJAX Submit Logic ---
+        const form = document.getElementById('connect-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            submitBtn.innerText = "Encrypting & Sending...";
+            submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            // 包裝成 Worker 期待的純 JSON 格式
+            const payload = {
+                name: document.getElementById('form-name').value,
+                intent: document.getElementById('form-intent').value,
+                email: document.getElementById('form-email').value,
+                message: document.getElementById('form-message').value
+            };
+
+            // 替換成你剛剛部署完產生的 Cloudflare Worker 網址
+            const WORKER_URL = 'https://你的-worker-網址.workers.dev';
+
+            fetch(WORKER_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(async (response) => {
+                    if (response.ok) {
+                        submitBtn.innerText = "✅ Proposal Received";
+                        submitBtn.classList.replace('bg-white', 'bg-[#4DEEEA]');
+                        form.reset();
+                    } else {
+                        const errData = await response.json();
+                        console.error(errData);
+                        submitBtn.innerText = "❌ Error. Try Again.";
+                    }
+                })
+                .catch(error => {
+                    console.error(error);
+                    submitBtn.innerText = "❌ Network Error";
+                })
+                .finally(() => {
+                    setTimeout(() => {
+                        submitBtn.innerText = "Submit Secure Inquiry";
+                        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                        submitBtn.classList.replace('bg-[#4DEEEA]', 'bg-white');
+                    }, 3000);
+                });
+        });
+
+        function switchFoundersLang(lang) {
+            const data = fcData[lang];
+
+            // 完整覆蓋所有文字元素
+            document.getElementById('fc-main-title').innerHTML = data.mainTitle;
+            document.getElementById('fc-tagline').innerHTML = data.tagline;
+            document.getElementById('fc-story').innerHTML = data.story;
+
+            document.getElementById('fc-t1-title').innerHTML = data.t1Title;
+            document.getElementById('fc-t1-price').innerHTML = data.t1Price;
+            document.getElementById('fc-t1-features').innerHTML = data.t1Features;
+            document.getElementById('fc-t1-btn').innerHTML = data.t1Btn;
+
+            document.getElementById('fc-t2-badge').innerHTML = data.t2Badge;
+            document.getElementById('fc-t2-title').innerHTML = data.t2Title;
+            document.getElementById('fc-t2-price').innerHTML = data.t2Price + ` <span class="text-[1rem] text-[#8892B0] font-normal" id="fc-t2-sub">${data.t2Sub}</span>`;
+            document.getElementById('fc-t2-features').innerHTML = data.t2Features;
+            document.getElementById('fc-t2-btn').innerHTML = data.t2Btn;
+
+            document.getElementById('fc-trust').innerHTML = data.trust;
+
+            // 切換按鈕 UI 狀態
+            const enBtn = document.getElementById('lang-en-btn');
+            const zhBtn = document.getElementById('lang-zh-btn');
+            if (lang === 'en') {
+                enBtn.className = "px-3 py-1.5 rounded bg-[#4DEEEA] text-[#0B0F17] font-bold transition-all";
+                zhBtn.className = "px-3 py-1.5 rounded text-gray-400 hover:text-white transition-all";
+            } else {
+                zhBtn.className = "px-3 py-1.5 rounded bg-[#4DEEEA] text-[#0B0F17] font-bold transition-all";
+                enBtn.className = "px-3 py-1.5 rounded text-gray-400 hover:text-white transition-all";
+            }
+        }
+    </script>
+</body>
+
+</html>
