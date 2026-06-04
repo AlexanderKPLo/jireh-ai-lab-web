@@ -9,18 +9,24 @@
     <meta name="description"
         content="We design, build, and deploy highly specialized, proprietary AI products for global scale. Powered by domain-specific LLM architecture.">
 
+    <!-- ==================== BROWSER FAVICON ==================== -->
+    <link rel="icon" type="image/png" href="https://jirehailab.com/assets/images/logo.png">
+
+    <!-- ==================== SHARE PREVIEW METADATA ==================== -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jirehailab.com/">
     <meta property="og:title" content="Jireh AI Lab | Next-Gen AI Product Studio">
     <meta property="og:description"
         content="Engineering autonomous intelligence for global scale. Discover our specialized product matrix including Alice: AI English Tutor.">
-    <meta property="og:image" content="https://jirehailab.com/assets/images/logo.jpg">
+    <!-- 修正為 .png -->
+    <meta property="og:image" content="https://jirehailab.com/assets/images/og-cover.jpg">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jireh AI Lab | Next-Gen AI Product Studio">
     <meta name="twitter:description"
         content="Engineering autonomous intelligence for global scale. Discover our specialized product matrix including Alice: AI English Tutor.">
-    <meta name="twitter:image" content="https://jirehailab.com/assets/images/logo.jpg">
+    <!-- 修正為 .png -->
+    <meta name="twitter:image" content="https://jirehailab.com/assets/images/og-cover.jpg">
 
     <!-- Premium Tech Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,14 +38,13 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- ======= 方案 B：引入 Cloudflare Turnstile 腳本 ======= -->
+    <!-- ======= Cloudflare Turnstile 腳本 (只保留一次) ======= -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <style>
         :root {
             --bg: #030712;
             --fc-card: #161D2A;
-            /* 原版 Founders Club 卡片底色 */
             --mint: #3b82f6;
             --blue: #4DEEEA;
         }
@@ -54,7 +59,6 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        /* Deep space ambient glow effects */
         .ambient-glow {
             background: radial-gradient(circle at 50% 30%, rgba(77, 238, 234, 0.08) 0%, rgba(0, 0, 0, 0) 60%);
         }
@@ -71,7 +75,6 @@
             box-shadow: 0 0 30px -5px rgba(77, 238, 234, 0.15);
         }
 
-        /* 復原 Founders Club 專屬粗體與樣式 */
         .fc-heavy {
             font-weight: 800;
         }
@@ -96,7 +99,6 @@
             transform: translateY(-1px);
         }
 
-        /* Smooth SPA View Transitions */
         .page-view {
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
@@ -107,7 +109,6 @@
             transform: translateY(12px);
         }
     </style>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body class="text-gray-300 antialiased min-h-screen flex flex-col justify-between relative">
@@ -530,7 +531,6 @@
             submitBtn.innerText = "Encrypting & Sending...";
             submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
 
-            // 包裝成 Worker 期待的純 JSON 格式，包含 Token 傳去後端驗證
             const payload = {
                 name: document.getElementById('form-name').value,
                 intent: document.getElementById('form-intent').value,
@@ -553,7 +553,6 @@
                         submitBtn.innerText = "✅ Proposal Received";
                         submitBtn.classList.replace('bg-white', 'bg-[#4DEEEA]');
                         form.reset();
-                        // 成功後重設 Turnstile 小部件
                         if (typeof turnstile !== 'undefined') turnstile.reset();
                     } else {
                         const errData = await response.json();
@@ -579,7 +578,6 @@
         function switchFoundersLang(lang) {
             const data = fcData[lang];
 
-            // 完整覆蓋所有文字元素
             document.getElementById('fc-main-title').innerHTML = data.mainTitle;
             document.getElementById('fc-tagline').innerHTML = data.tagline;
             document.getElementById('fc-story').innerHTML = data.story;
@@ -597,7 +595,6 @@
 
             document.getElementById('fc-trust').innerHTML = data.trust;
 
-            // 切換按鈕 UI 狀態
             const enBtn = document.getElementById('lang-en-btn');
             const zhBtn = document.getElementById('lang-zh-btn');
             if (lang === 'en') {
