@@ -123,7 +123,7 @@
                 <a href="#products" id="nav-products" onclick="navigate('products', event)"
                     class="nav-link py-1 border-b-2 border-transparent hover:text-white transition-colors">PRODUCTS</a>
                 <a href="#team" id="nav-team" onclick="navigate('team', event)"
-                    class="nav-link py-1 border-b-2 border-transparent hover:text-white transition-colors">TEAM</a>
+                    class="nav-link py-1 border-b-2 border-transparent hover:text-white transition-colors">FOUNDER</a>
                 <a href="#connect" id="nav-connect" onclick="navigate('connect', event)"
                     class="border border-[#4DEEEA]/30 bg-[#4DEEEA]/5 hover:bg-[#4DEEEA] text-[#4DEEEA] hover:text-black px-4 md:px-5 py-2 rounded-full transition-all duration-300 tracking-wider">
                     CONNECT
@@ -183,7 +183,7 @@
                             <span
                                 class="text-[9px] bg-[#4DEEEA]/10 border border-[#4DEEEA]/20 text-[#4DEEEA] px-2.5 py-1 rounded font-semibold tracking-wider uppercase">EdTech
                                 • iOS + Android Live</span>
-                            <span class="text-xs text-gray-500 font-mono">v1.0.3</span>
+                            <span class="text-xs text-gray-500 font-mono">v1.0.4</span>
                         </div>
                         <h3 class="heading-font text-xl font-bold text-white mb-3">Alice: AI English Tutor</h3>
                         <p class="text-gray-400 text-sm font-light leading-relaxed mb-8">
@@ -231,15 +231,14 @@
                     <div>
                         <div class="flex justify-between items-start mb-6">
                             <span
-                                class="text-[9px] bg-blue-500/10 border border-blue-500/20 text-blue-400 px-2.5 py-1 rounded font-semibold tracking-wider uppercase">Career
+                                class="text-[9px] bg-blue-500/15 border border-blue-500/20 text-blue-400 px-2.5 py-1 rounded font-semibold tracking-wider uppercase">Career
                                 • Mobile</span>
                             <span class="text-xs text-gray-500 font-mono">Alpha</span>
                         </div>
                         <h3 class="heading-font text-xl font-bold text-white mb-3">Alpha: AI Interview Coach</h3>
                         <p class="text-gray-400 text-sm font-light leading-relaxed mb-8">
                             High-stakes interview simulation mobile app. Real-time voice analysis for behavioural and
-                            technical mock interviews. Instant feedback on tone, structure, and professional readiness.
-                            Built on the same persona engine that powers Alice.
+                            technical mock interviews...
                         </p>
                     </div>
                     <span class="text-xs text-gray-500 font-medium tracking-wide">Core Development Phase</span>
@@ -266,68 +265,88 @@
             </div>
         </section>
 
-        <!-- 3. TEAM VIEW (NEW) -->
+        <!-- 3. FOUNDER & VISION VIEW -->
         <section id="view-team" class="page-view hidden py-12">
             <div class="mb-12">
-                <p class="text-[10px] font-bold tracking-widest text-[#4DEEEA] uppercase mb-2">The Team</p>
-                <h2 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-tight">Built by founders
-                    living
-                    the problem.</h2>
+                <p class="text-[10px] font-bold tracking-widest text-[#4DEEEA] uppercase mb-2">Leadership & Vision</p>
+                <h2 class="heading-font text-2xl md:text-3xl font-bold text-white tracking-tight">
+                    Human-Centric AI, Built with Purpose.
+                </h2>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
-                <!-- Alex Lo -->
-                <div class="tech-card p-8 md:p-10 rounded-2xl">
-                    <h3 class="heading-font text-xl font-bold text-white mb-2">Alex Lo</h3>
-                    <p class="text-[#4DEEEA] text-[10px] font-semibold tracking-widest uppercase mb-6">Founder · CEO ·
-                        Builder</p>
+                <!-- Card 1: Founder Profile -->
+                <div class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-5 mb-6">
+                            <!-- 你的專業頭像 -->
+                            <img src="assets/images/alex_professional_photo.PNG" alt="Alex Lo"
+                                class="w-20 h-20 rounded-full object-cover border-2 border-[#4DEEEA]/40 shadow-lg">
+                            <div>
+                                <h3 class="heading-font text-xl font-bold text-white">Alex Lo</h3>
+                                <p class="text-[#4DEEEA] text-[10px] font-semibold tracking-widest uppercase mt-0.5">
+                                    Founder & Principal Architect
+                                </p>
+                                <p class="text-xs text-gray-500 mt-1">Jireh AI Lab Ltd</p>
+                            </div>
+                        </div>
 
-                    <div class="space-y-4 text-gray-400 text-sm font-light leading-relaxed mb-6">
-                        <p>
-                            BNO immigrant. Came to UK September 2021 with my wife. Son born here 2023.
-                        </p>
-                        <p>
-                            10+ years self-taught full-stack developer via Unixar studio. Built Alice AI Tutor solo in
-                            6 months — iOS and Android live on respective stores.
-                        </p>
-                        <p>
-                            PolyU business degree. MIT Executive Certificate. Speaks Cantonese, Mandarin, English.
-                            B2 English speaker — but I watched my friends, capable professionals from Hong Kong, take
-                            warehouse jobs because they freeze in interviews. My father is preparing for his B1 SELT
-                            right now at 65.
-                        </p>
-                        <p class="text-[#E2E8F0] italic border-l-2 border-[#4DEEEA]/40 pl-4 mt-6">
-                            "I'm not building Alice for a market I researched. I'm building it for a community I live
-                            in."
-                        </p>
+                        <div class="space-y-3 text-gray-400 text-sm font-light leading-relaxed mb-8">
+                            <p>
+                                10+ years experience architecting cross-platform digital systems, full-stack solutions,
+                                and proprietary AI engines.
+                            </p>
+                            <p>
+                                Hong Kong BN(O) migrant based in Surrey, UK. Built <span
+                                    class="text-white font-medium">Alice AI Tutor</span> solo in 6 months from zero to
+                                live App Stores, now serving a growing community of adult immigrants across the UK.
+                            </p>
+                            <p>
+                                PolyU Business graduate with MIT Executive Certification. Combining rigorous system
+                                architecture with deep empathy for high-stakes human communication.
+                            </p>
+                        </div>
                     </div>
 
-                    <a href="https://www.linkedin.com/in/alexanderkplo/" target="_blank"
-                        class="text-xs text-[#4DEEEA] font-semibold tracking-wide inline-flex items-center gap-1.5 hover:underline">
-                        LinkedIn <span class="font-mono">→</span>
-                    </a>
+                    <div class="border-t border-gray-800/60 pt-5 flex items-center justify-between">
+                        <span class="text-xs text-gray-500 font-mono">Ash, Surrey · UK</span>
+                        <a href="https://www.linkedin.com/in/alexanderkplo/" target="_blank"
+                            class="text-xs bg-[#4DEEEA]/10 border border-[#4DEEEA]/30 text-[#4DEEEA] hover:bg-[#4DEEEA] hover:text-black px-4 py-2 rounded-full font-semibold tracking-wide inline-flex items-center gap-1.5 transition-all">
+                            Connect on LinkedIn <span class="font-mono">→</span>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Camille Yang -->
-                <div class="tech-card p-8 md:p-10 rounded-2xl">
-                    <h3 class="heading-font text-xl font-bold text-white mb-2">Camille Yang</h3>
-                    <p class="text-[#4DEEEA] text-[10px] font-semibold tracking-widest uppercase mb-6">Marketing ·
-                        Community Director</p>
+                <!-- Card 2: Mission & Vision (取代原本 Camille Card) -->
+                <div
+                    class="tech-card p-8 md:p-10 rounded-2xl flex flex-col justify-between border-l-4 border-l-[#4DEEEA]">
+                    <div>
+                        <span
+                            class="text-[9px] bg-blue-500/10 border border-blue-500/20 text-blue-400 px-2.5 py-1 rounded font-semibold tracking-wider uppercase inline-block mb-6">
+                            Our Core Philosophy
+                        </span>
+                        <h3 class="heading-font text-xl font-bold text-white mb-4">Engineering for Human Courage</h3>
 
-                    <div class="space-y-4 text-gray-400 text-sm font-light leading-relaxed mb-6">
-                        <p>
-                            10+ years experience teaching English. Native Cantonese, Mandarin, and English speaker.
-                        </p>
-                        <p>
-                            Drives Alice's community-led growth across Threads, Facebook, WhatsApp, and 小紅書.
-                            Leads influencer partnerships and BNO community engagement.
-                        </p>
-                        <p>
-                            Lives the immigrant integration journey alongside Alex — the user research happens at the
-                            breakfast table.
-                        </p>
-                        <p class="text-[#E2E8F0] italic border-l-2 border-[#4DEEEA]/40 pl-4 mt-6">
-                            "Alice exists because we needed it. Now we share it with our community."
+                        <div class="space-y-4 text-gray-300 text-sm font-light leading-relaxed mb-6">
+                            <p>
+                                We believe AI shouldn't replace human connections — it should build the confidence
+                                required to make them happen.
+                            </p>
+                            <p>
+                                Whether it’s an immigrant preparing for a NHS GP visit, or a talented professional
+                                freezing in a career-defining interview, the friction isn't lack of ability — it's
+                                speech anxiety in high-stakes environments.
+                            </p>
+                            <p class="text-[#E2E8F0] italic border-l-2 border-[#4DEEEA]/40 pl-4 py-1 my-4">
+                                "We design software for the silent moments right before someone speaks up. Technology is
+                                only as good as the human courage it unlocks."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-800/60 pt-5">
+                        <p class="text-[11px] text-[#4DEEEA] font-semibold tracking-wider uppercase">
+                            Focus: Language Anxiety • Interview SaaS • Real-time Speech AI
                         </p>
                     </div>
                 </div>
@@ -514,7 +533,7 @@
     <footer class="border-t border-gray-950 bg-gray-950/60 py-8">
         <div
             class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-gray-600 font-mono tracking-wider">
-            <p>© 2026 Jireh AI Lab Ltd. UK-incorporated.</p>
+            <p>© 2026 Jireh AI Lab Ltd. Registered in England & Wales (No. 17563060). All rights reserved.</p>
             <div class="flex items-center gap-4">
                 <a href="https://www.linkedin.com/in/alexanderkplo/" target="_blank"
                     class="hover:text-[#4DEEEA] transition-colors">LinkedIn</a>
